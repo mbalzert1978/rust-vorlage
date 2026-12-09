@@ -1,0 +1,5 @@
+#!/bin/sh
+# Schnelle Gates vor jedem Commit. Einschalten, einmal je Klon: git config core.hooksPath .githooks
+set -e
+cargo fmt --all --check
+cargo clippy --workspace --all-targets --quiet -- -D warnings

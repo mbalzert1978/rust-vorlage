@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "rust-standards": {
+      "source": {
+        "source": "github",
+        "repo": "mbalzert1978/rust-standards"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "rust-standards@rust-standards": true
+  }
+}

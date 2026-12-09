@@ -1,0 +1,12 @@
+[package]
+name = "io"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Jeder Zugriff nach draußen außer der Oberfläche, je Technik ein Modul (ADR-0001)."
+
+[dependencies]
+kern = { path = "../kern" }
+
+[lints]
+workspace = true

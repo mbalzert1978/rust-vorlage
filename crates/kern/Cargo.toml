@@ -1,0 +1,12 @@
+[package]
+name = "kern"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Domäne, Anwendungsfälle und Ports. Ohne Abhängigkeiten (ADR-0001)."
+
+# Bleibt leer: Der Kern hängt von nichts ab. `tests/architektur.rs` im Workspace prüft das.
+[dependencies]
+
+[lints]
+workspace = true

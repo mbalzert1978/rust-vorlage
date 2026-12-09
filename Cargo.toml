@@ -1,0 +1,73 @@
+[package]
+name = "rust-vorlage"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Der Kern gibt die Ports vor, die Adapter-Crates setzen sie um, das Binary verdrahtet sie
+# (ADR-0001, Skill `rust-architektur`). Abhängigkeiten zeigen nur nach innen zu `kern`.
+[dependencies]
+kern = { path = "crates/kern" }
+io = { path = "crates/io" }
+
+[lints]
+workspace = true
+
+[profile.release]
+overflow-checks = true
+
+[workspace]
+members = ["crates/kern", "crates/io"]
+
+# Externe Crates, nur für die Adapter. Versionen hier, Features im Manifest des Adapters.
+[workspace.dependencies]
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+unreachable_pub = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+unwrap_used = "deny"
+expect_used = "allow"
+panic_in_result_fn = "deny"
+missing_assert_message = "deny"
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"
+undocumented_unsafe_blocks = "deny"
+multiple_unsafe_ops_per_block = "deny"
+fn_params_excessive_bools = "deny"
+struct_excessive_bools = "deny"
+clone_on_ref_ptr = "deny"
+redundant_clone = "deny"
+rc_buffer = "deny"
+string_add = "deny"
+wildcard_imports = "deny"
+dbg_macro = "deny"
+todo = "deny"
+as_conversions = "deny"
+cast_possible_truncation = "deny"
+cast_sign_loss = "deny"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+module_inception = "allow"
+enum_glob_use = "allow"
+single_match = "deny"
+single_match_else = "deny"
+needless_match = "deny"
+needless_late_init = "deny"
+redundant_pattern_matching = "deny"
+redundant_pattern = "deny"
+redundant_guards = "deny"
+collapsible_match = "deny"
+match_single_binding = "deny"
+match_same_arms = "deny"
+match_ref_pats = "deny"
+match_bool = "deny"
+needless_bool = "deny"

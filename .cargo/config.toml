@@ -1,0 +1,3 @@
+[build]
+# Rechner bleibt bedienbar und WSL im Speicher (7 GB): jeder cargo-Lauf mit zwei Jobs.
+jobs = 2

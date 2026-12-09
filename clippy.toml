@@ -1,0 +1,10 @@
+# Lints stehen in `[workspace.lints]` im Wurzel-`Cargo.toml` (Skill `rust-typen`).
+
+# Jede Funktion mit `bool`-Parameter melden: `melden(true)` ist am Aufruf unlesbar und kann keinen
+# dritten Fall bekommen. Stattdessen ein `enum` mit zwei Varianten oder zwei Methoden.
+max-fn-params-bools = 0
+
+# In Tests ist ein Panic die Prüfung.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-print-in-tests = true
